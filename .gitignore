@@ -1,0 +1,30 @@
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Build files
+dist/
+build/
+
+# ZIP archives
+*.zip
+
+# Logs
+*.log
+npm-debug.log*
+
+# System files
+desktop.ini
+.DS_Store
+
+# Editor settings
+.vscode/
