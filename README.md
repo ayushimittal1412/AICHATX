@@ -145,6 +145,20 @@ Open the local URL printed by Vite, usually `http://localhost:5173`. Ensure Mong
 
 ## Testing
 
+### Verified Test Results
+
+- Backend AI service unit tests: **4 passed**.
+- Backend syntax check: Passed.
+- Frontend lint: Passed.
+- Authentication and login workflow: Manually tested.
+- Project creation and loading: Manually tested.
+- Real-time project messaging: Manually tested.
+- Gemini code generation: Manually tested.
+- Generated-file persistence after refresh: Manually tested.
+- WebContainer Todo application execution: Manually tested.
+
+Note: Comprehensive frontend, integration, and end-to-end automated tests remain future improvements.
+
 Backend unit tests:
 
 ```bash
@@ -169,15 +183,45 @@ Key workflows to verify before submission: registration/login, project creation,
 
 ## Code0 – AI-Assisted Development
 
-The Code0 VS Code extension was used to review and understand the existing AIChatX codebase. The following activities describe the review tasks carried out; findings were treated as recommendations and checked against the source code.
+I used the Code0 VS Code extension as an AI-assisted code review and development-support tool to understand the existing codebase, identify potential issues, and evaluate application reliability.
 
-1. **Architecture review:** asked Code0 to explain frontend/backend communication, authentication, Socket.IO collaboration, Gemini generation, and WebContainer execution. Independently reviewed the corresponding source folders and entry points.
-2. **Authentication and security review:** reviewed JWT handling, password hashing, protected routes, and Redis token blacklisting. Checked the relevant middleware, routes, and services; identified security improvements for further work.
-3. **Socket.IO review:** examined project rooms, connection authentication, and membership checks. Manually verified that messages between collaborators appeared without a page refresh.
-4. **AI generation review:** examined prompt handling, Gemini response processing, and generated file persistence. Tested a sample generation and checked that project files remained available after refresh.
-5. **Testing and reliability review:** reviewed the existing AI service tests and asked Code0 to identify missing coverage. Confirmed the existing test results and documented additional integration tests as future work.
+The following five tasks were performed:
 
-Only claim tasks and verification steps that you personally performed. Code0 recommendations are not evidence that a suggested fix has been implemented.
+### 1. Architecture Review
+- **Task:** Review the MERN architecture and understand how the frontend, backend, REST APIs, Socket.IO, MongoDB, Gemini API, and WebContainers interact.
+- **How Code0 helped:** Explained component responsibilities and highlighted areas that needed closer inspection.
+- **Independent verification:** Inspected the relevant frontend and backend files and traced the main application workflows.
+- **Outcome:** Improved understanding of the overall architecture and application data flow.
+
+### 2. Authentication and Security Review
+- **Task:** Review JWT authentication, bcrypt password hashing, protected routes, and Redis-based token blacklisting.
+- **How Code0 helped:** Highlighted potential security and reliability concerns, including token handling and missing rate limiting.
+- **Independent verification:** Inspected authentication middleware, routes, and Redis integration.
+- **Outcome:** Identified security improvements to consider in future development.
+
+### 3. Real-Time Collaboration Review
+- **Task:** Review Socket.IO connections, project rooms, messaging, and collaborator access checks.
+- **How Code0 helped:** Highlighted potential issues involving connection authentication, membership validation, and socket management.
+- **Independent verification:** Tested messaging between project collaborators and confirmed that messages appeared without refreshing the page.
+- **Outcome:** Verified the basic real-time messaging workflow and identified areas for additional testing.
+
+### 4. Gemini AI Code Generation Review
+- **Task:** Review Gemini prompt handling, response processing, error handling, and generated-file persistence.
+- **How Code0 helped:** Identified potential failure scenarios involving invalid AI responses, API errors, and generated-file updates.
+- **Independent verification:** Generated a sample Todo application, inspected its files, and refreshed the project to check persistence.
+- **Outcome:** Verified the basic AI code-generation and file-persistence workflow.
+
+### 5. Testing and Reliability Review
+- **Task:** Review existing backend tests and identify missing test coverage.
+- **How Code0 helped:** Suggested additional frontend, integration, and end-to-end testing scenarios.
+- **Independent verification:** Ran the existing backend unit tests and manually checked the main application workflows.
+- **Outcome:** Confirmed that the existing backend unit tests passed and documented opportunities for broader test coverage.
+
+### Overall Experience
+
+Code0 helped me understand unfamiliar parts of the codebase, review implementation decisions, and identify potential improvements. I treated its suggestions as recommendations, independently inspected the relevant source code, and tested application workflows before considering findings verified.
+
+The tool supported my development process, while implementation decisions and final verification remained my responsibility.
 
 ## Known Limitations and Future Improvements
 
